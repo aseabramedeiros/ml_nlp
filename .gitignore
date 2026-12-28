@@ -1,10 +1,11 @@
 .venv/
 __pycache__/
 .ipynb_checkpoints/
-*.pyc
 .env
 .env.*
-data/
-datasets/
-*.pkl
-*.pickle
+*.pem
+*.key
+datasets/*
+!datasets/README.md
+!datasets/abcnews-date-text.csv.zip
+!datasets/tokenizer

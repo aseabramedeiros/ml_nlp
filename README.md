@@ -1,75 +1,74 @@
-# Machine Learning & Natural Language Processing
+# Machine Learning and Natural Language Processing
 
-**Reproducible technical notebooks for text analytics, machine learning, knowledge graphs, and multimodal retrieval.**
+A collection of practical experiments in machine learning, NLP, text mining, deep learning, multimodal learning and knowledge-based recommendation. The notebooks explore distinct problems, datasets, representations and evaluation techniques.
 
-This collection documents hands-on technical exploration of machine learning and NLP, organized around focused, runnable workflows. It complements research on data and knowledge engineering and decision support.
+## Explore the notebooks
 
-The notebooks are curated adaptations of earlier experiments, consolidated and modernized to run with a small CPU-only Python environment. They use self-contained illustrative data by default. Where underlying historical datasets, pretrained models, or external services were unavailable, the notebook uses an explicitly documented alternative; those demonstrations are not reproductions of historical experiments.
+The original experiments and their saved cell outputs are retained. Open a notebook on GitHub to inspect available tables, plots, predictions and training logs without running code. Some interactive widgets or very large outputs may require opening the notebook locally.
 
-## Notebooks
+### Sentiment Analysis
 
-| Area | Notebook | Techniques |
-|---|---|---|
-| NLP foundations | [Text representation](notebooks/nlp_foundations/text_representation.ipynb) | Tokenization, n-grams, bag of words, TF-IDF, cosine similarity |
-| Text classification | [Spam detection](notebooks/text_classification/spam_detection.ipynb) | Logistic regression, linear SVM, random forest, evaluation |
-| Text classification | [News text classification](notebooks/text_classification/news_classification.ipynb) | Supervised text classification and limitations of style-based signals |
-| Sentiment analysis | [Comparative sentiment analysis](notebooks/sentiment_analysis/sentiment_classification.ipynb) | Sparse text features, classification baselines, macro F1 |
-| Text mining | [Headline mining and topic modeling](notebooks/text_mining/topic_modeling.ipynb) | Temporal aggregation, term frequencies, LDA |
-| Healthcare NLP | [Medical named entity recognition](notebooks/healthcare_nlp/medical_entity_recognition.ipynb) | Supervised token classification, BIO tags, exact-span assessment, textual co-occurrence |
-| Knowledge engineering | [KG-grounded recommendations](notebooks/knowledge_graphs/kg_grounded_recommendations.ipynb) | Directed triples, graph-based evidence retrieval, transparent ranking, grounded prompt construction |
-| Multimodal learning | [Multimodal product retrieval](notebooks/multimodal_learning/multimodal_product_retrieval.ipynb) | Text and visual feature fusion, cosine similarity, held-out queries |
-| Applied ML | [Structured-data classification](notebooks/applied_machine_learning/structured_classification.ipynb) | Synthetic tabular data, logistic regression, random forest, ROC-AUC |
+- [Sentiment Analysis with Logistic Regression](notebooks/sentiment_analysis/sentiment_logistic_regression.ipynb) — Original review-based sentiment analysis, including rating distribution, word clouds, count-vector features, logistic regression, confusion analysis and metrics.
+- [Sentiment Analysis with Support Vector Machines](notebooks/sentiment_analysis/sentiment_svm.ipynb) — Original review analysis with rating distributions, word clouds, count-vector representations, linear SVM, confusion analysis and classification metrics.
+- [Sentiment Analysis with TF-IDF](notebooks/sentiment_analysis/sentiment_tfidf.ipynb) — Original review preprocessing, word clouds, rating-based sentiment labels, sparse TF-IDF analysis, linear SVM and classification metrics.
+- [Sentiment Analysis with Word2Vec](notebooks/sentiment_analysis/sentiment_word2vec.ipynb) — Original pretrained Google News embedding exploration, word similarity/analogy, review analysis, embedding aggregation, SVM/SGD classification, training an in-domain Word2Vec model, and evaluation.
+- [Neural Sentiment Analysis with Recurrent Networks](notebooks/sentiment_analysis/sentiment_recurrent_network.ipynb) — Original tweet preprocessing, vocabulary construction, pretrained embeddings, bidirectional recurrent architecture, training loop and inference.
+- [Neural Sentiment Analysis with Pretrained GloVe](notebooks/sentiment_analysis/sentiment_pretrained_glove.ipynb) — Original tweet corpus, preprocessing, pretrained GloVe vocabulary, embedding initialization, recurrent network training and sentiment inference.
 
-The healthcare notebook demonstrates entity extraction from fictional medical-domain text, not clinical decision-making. The knowledge graph notebook preserves the illustrative graph from the earlier e-commerce experiment; it does not invoke a hosted LLM.
+### Text Classification
 
-## Getting started
+- [Email Spam Classification with SVM](notebooks/text_classification/email_spam_svm.ipynb) — Email feature classification using a linear SVM; inspection of dataset, train/test split, predictions, confusion matrix and classification metrics.
+- [News Classification with TF-IDF and SVM](notebooks/text_classification/fake_news_svm.ipynb) — Original fake/true dataset ingestion, text cleaning, TF-IDF, linear SVM and evaluation.
+- [Website Classification: Decision Tree and Random Forest](notebooks/text_classification/website_classification_random_forest.ipynb) — Original website text dataset, word-cloud analysis, count vectors, decision tree and random forest classifiers.
+- [Neural Email Spam Classification](notebooks/text_classification/email_spam_recurrent_network.ipynb) — Original ham/spam corpus, recurrent neural text classifier, data split, vocabulary, training and prediction.
 
-Python 3.12 is the reference environment. A CPU is sufficient. No API keys or pretrained-model downloads are required in the default examples.
+### NLP Foundations
 
-From the repository root:
+- [Applied NLP: Embeddings and Transformers](notebooks/nlp_foundations/applied_nlp_transformers.ipynb) — Original Word2Vec/GloVe/FastText exploration plus transformer question answering, summarization, translation, text generation and classification.
+- [Natural Language Processing Foundations](notebooks/nlp_foundations/nlp_foundations.ipynb) — Original tokenization, normalization, regular expressions, stopword removal, stemming, lemmatization, n-grams, bag of words and TF-IDF, including Portuguese-language text.
 
-```bash
-python -m venv .venv
-```
+### Text Mining and Topic Modeling
 
-Activate the environment on Windows PowerShell:
+- [Text Mining: Entities, Syntax and Topic Modeling](notebooks/text_mining/text_mining.ipynb) — Original named entity recognition, entity relationships, POS tagging, chunking, semantic similarity and topic modeling.
+- [ABC News Headline Mining and Topic Modeling](notebooks/text_mining/abc_news_topic_modeling.ipynb) — Original corpus inspection, temporal aggregation, term frequencies, POS tagging, eight-topic LDA and t-SNE visualization.
 
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
+### Healthcare NLP
 
-On Linux/macOS:
+- [Medical Named Entity Recognition and Relationships](notebooks/healthcare_nlp/medical_ner.ipynb) — Original medical annotated-data processing, spaCy NER training, processing CORD-19 research texts, counting conditions/pathogens/medicines, graph filtering, Sankey visualization and interactive entity exploration.
 
-```bash
-source .venv/bin/activate
-```
+### Knowledge Graphs and LLMs
 
-Install the dependencies and run all code cells in isolated subprocesses:
+- [Knowledge Graphs and LLMs for E-commerce Recommendations](notebooks/knowledge_graphs/kg_llm_ecommerce_recommendations.ipynb) — Original Spark/GraphFrames graph construction, graph visualizations, extraction of triples, and multiple hosted-LLM question-answering and product-recommendation prompts with their stored responses.
 
-```bash
-python -m pip install -r requirements.txt
-python tests/smoke_test.py
-```
+### Multimodal Learning
 
-To use an interactive local notebook interface, install JupyterLab separately:
+- [Memotion Multimodal Sentiment Analysis](notebooks/multimodal_learning/memotion_multimodal_analysis.ipynb) — Original Memotion image/text workflow, ResNet50 visual branch, text encoder, multimodal fusion, training and evaluation code.
+- [Multimodal Entailment with Keras](notebooks/multimodal_learning/multimodal_entailment_keras.ipynb) — Original paired-image/text processing, pretrained BERT encoder, visual encoder, projection layers, multimodal model, training/evaluation.
+- [Shopee Multimodal Product Search](notebooks/multimodal_learning/shopee_multimodal_search.ipynb) — Original product matching dataset exploration, SentenceTransformer and MobileNet embeddings, concatenated representations, nearest-neighbor search, and gallery/query visualizations.
 
-```bash
-python -m pip install jupyterlab
-jupyter lab
-```
+### Deep Learning for NLP
 
-Open any notebook and run all cells in order. In Google Colab, open the notebook and install the required compatible packages if necessary; Colab's changing runtime was not tested for this release.
+- [Word-Level Binary Text Classification](notebooks/deep_learning/word_level_binary_classification.ipynb) — Original SMS ham/spam example with word-tokenization, vocabulary and recurrent neural classifier, including training and test results.
+- [Character-Level Multiclass Text Classification](notebooks/deep_learning/character_level_multiclass_classification.ipynb) — Original PyTorch character-level recurrent network for classifying names by language, including preprocessing, training and evaluation plots.
+- [GloVe Embeddings: Similarity and Analogies](notebooks/deep_learning/glove_embeddings_analogies.ipynb) — Original GloVe vector inspection, nearest-word comparison and analogy calculations.
+- [German-to-English Seq2Seq Translation](notebooks/deep_learning/seq2seq_language_translation.ipynb) — Original encoder–decoder recurrent neural translation pipeline, vocabulary processing and training/evaluation examples.
 
-## Optional external datasets
+### Applied Machine Learning
 
-Selected text-classification and headline-mining notebooks accept user-provided CSV files via environment variables. See [data inputs](docs/data_inputs.md). No third-party historical dataset, model weights, tokenizer pickle, or saved output artifact is included. User-provided data must have appropriate permission for the intended use.
+- [Social Network Ads: Logistic Regression](notebooks/applied_machine_learning/social_network_ads_logistic_regression.ipynb) — Original structured advertisement dataset, train/test split, logistic regression, prediction, decision function and classification metrics.
 
-## Reproducibility and validation
+## Fresh execution checks
 
-- Fixed random states and explicit train/test separation where relevant.
-- No network calls, credentials or external services are required for default execution.
-- Vectorizers and classifiers are fitted on training data or reference galleries only.
-- Default examples were checked by running the Python code cells in order in separate subprocesses. See [validation](docs/validation.md).
-- The historical experiments and their reported metrics are not reproduced by these lightweight demonstrations.
+- [ABC News: corpus analysis and LDA](validation/abc_news_reexecution.ipynb) — new results from 1,103,663 real headlines (2003–2017) and an LDA model on 10,000 sampled headlines.
+- [E-commerce graph structure](validation/kg_graph_verification.ipynb) — new checks of the 42 vertices and 69 edges defined in the KG/LLM notebook.
 
-See [curation notes](docs/curation.md) for the consolidation decisions and the scope of the adaptations.
+These are supplemental partial executions, not full end-to-end reruns of the original studies. Twenty-three of the 24 original notebooks have saved outputs; Memotion has none. Historical metrics remain historical.
+
+## Reproduce the experiments
+
+- [Data and model setup](docs/data_setup.md)
+- [Execution and reproducibility guide](docs/execution.md)
+- [Notebook-by-notebook curation report](docs/curation.md)
+- [Machine-readable manifest](docs/curation_manifest.json)
+
+The original ABC News archive and supporting artifacts from the supplied project are retained. Other datasets, pretrained weights and credentials are not bundled. Check the source terms and data sensitivity before sharing or reusing any data or historical outputs.

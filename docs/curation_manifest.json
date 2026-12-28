@@ -1,0 +1,360 @@
+[
+  {
+    "original": "Email Spam Support Vector Machines.ipynb",
+    "path": "notebooks/text_classification/email_spam_svm.ipynb",
+    "output_count": 10,
+    "code_cells": 16,
+    "modified_original_cell_indices": [],
+    "errors": [],
+    "inputs": "datasets/emails.csv (feature matrix and target as expected by original cells)",
+    "deps": "pandas, numpy, matplotlib, Pillow, scikit-learn",
+    "title": "Email Spam Classification with SVM",
+    "scope": "Email feature classification using a linear SVM; inspection of dataset, train/test split, predictions, confusion matrix and classification metrics.",
+    "caution": "Input appears to be a pre-engineered feature table, not necessarily raw email text. Review label and feature provenance before reuse."
+  },
+  {
+    "original": "Fake News Support Vector Machines.ipynb",
+    "path": "notebooks/text_classification/fake_news_svm.ipynb",
+    "output_count": 18,
+    "code_cells": 29,
+    "modified_original_cell_indices": [],
+    "errors": [],
+    "inputs": "datasets/Fake.csv and datasets/True.csv",
+    "deps": "pandas, numpy, matplotlib, Pillow, scikit-learn",
+    "title": "News Classification with TF-IDF and SVM",
+    "scope": "Original fake/true dataset ingestion, text cleaning, TF-IDF, linear SVM and evaluation.",
+    "caution": "Text classification does not establish factual truth; source leakage and duplicate articles should be checked before generalizing scores."
+  },
+  {
+    "original": "Website Classification Random Forest.ipynb",
+    "path": "notebooks/text_classification/website_classification_random_forest.ipynb",
+    "output_count": 14,
+    "code_cells": 23,
+    "modified_original_cell_indices": [],
+    "errors": [],
+    "inputs": "datasets/website_classification.csv",
+    "deps": "pandas, numpy, matplotlib, seaborn, wordcloud, scikit-learn",
+    "title": "Website Classification: Decision Tree and Random Forest",
+    "scope": "Original website text dataset, word-cloud analysis, count vectors, decision tree and random forest classifiers.",
+    "caution": "Preserve both classifiers and historic metrics; rerun only with the original labeled dataset."
+  },
+  {
+    "original": "Sentiment Analysis Logistic Regression.ipynb",
+    "path": "notebooks/sentiment_analysis/sentiment_logistic_regression.ipynb",
+    "output_count": 21,
+    "code_cells": 31,
+    "modified_original_cell_indices": [],
+    "errors": [],
+    "inputs": "datasets/Reviews.csv (Text, Score; original dataset not included)",
+    "deps": "pandas, numpy, matplotlib, Pillow, nltk, wordcloud, scikit-learn; NLTK stopwords corpus",
+    "title": "Sentiment Analysis with Logistic Regression",
+    "scope": "Original review-based sentiment analysis, including rating distribution, word clouds, count-vector features, logistic regression, confusion analysis and metrics.",
+    "caution": "Review labels are derived from rating thresholds in the source; these are historical results, not a new experiment."
+  },
+  {
+    "original": "Sentiment Analysis Support Vector Machines.ipynb",
+    "path": "notebooks/sentiment_analysis/sentiment_svm.ipynb",
+    "output_count": 18,
+    "code_cells": 27,
+    "modified_original_cell_indices": [],
+    "errors": [],
+    "inputs": "datasets/Reviews.csv (Text, Score)",
+    "deps": "pandas, numpy, matplotlib, Pillow, nltk, wordcloud, scikit-learn; NLTK stopwords corpus",
+    "title": "Sentiment Analysis with Support Vector Machines",
+    "scope": "Original review analysis with rating distributions, word clouds, count-vector representations, linear SVM, confusion analysis and classification metrics.",
+    "caution": "Historical results are retained independently from the logistic-regression and TF-IDF studies."
+  },
+  {
+    "original": "NLP Sentiment Analysis TF-IDF.ipynb",
+    "path": "notebooks/sentiment_analysis/sentiment_tfidf.ipynb",
+    "output_count": 79,
+    "code_cells": 32,
+    "modified_original_cell_indices": [
+      20,
+      22
+    ],
+    "errors": [],
+    "inputs": "datasets/Reviews.csv (Text, Score)",
+    "deps": "nltk, texthero, pandas, numpy, matplotlib, Pillow, wordcloud, scikit-learn; NLTK stopwords corpus",
+    "title": "Sentiment Analysis with TF-IDF",
+    "scope": "Original review preprocessing, word clouds, rating-based sentiment labels, sparse TF-IDF analysis, linear SVM and classification metrics.",
+    "caution": "The original feature inspections and plots are intentionally retained. Earlier vectorization/scaling decisions should be reviewed as part of a controlled rerun."
+  },
+  {
+    "original": "NLP Sentiment Analysis Word2Vec.ipynb",
+    "path": "notebooks/sentiment_analysis/sentiment_word2vec.ipynb",
+    "output_count": 33,
+    "code_cells": 52,
+    "modified_original_cell_indices": [
+      1
+    ],
+    "errors": [],
+    "inputs": "datasets/Reviews.csv; GoogleNews-vectors-negative300.bin (set ML_NLP_GOOGLE_NEWS_VECTORS)",
+    "deps": "nltk, texthero, pandas, numpy, matplotlib, Pillow, gensim, wordcloud, scikit-learn; NLTK stopwords corpus",
+    "title": "Sentiment Analysis with Word2Vec",
+    "scope": "Original pretrained Google News embedding exploration, word similarity/analogy, review analysis, embedding aggregation, SVM/SGD classification, training an in-domain Word2Vec model, and evaluation.",
+    "caution": "Historic code averages over the supplied sequence; inspect whether strings were tokenized before aggregation. Scaling train and test independently and old Gensim Word2Vec APIs require review before a controlled rerun. Historic outputs are not updated."
+  },
+  {
+    "original": "NLP Aplicacoes Sentiment Analysis.ipynb",
+    "path": "notebooks/sentiment_analysis/sentiment_recurrent_network.ipynb",
+    "output_count": 29,
+    "code_cells": 45,
+    "modified_original_cell_indices": [
+      1
+    ],
+    "errors": [],
+    "inputs": "datasets/tweets/tweets.csv (Sentiment, SentimentText); pretrained vectors downloaded by TorchText",
+    "deps": "PyTorch, legacy TorchText, spaCy (en_core_web_sm), pandas, seaborn, matplotlib, scikit-learn",
+    "title": "Neural Sentiment Analysis with Recurrent Networks",
+    "scope": "Original tweet preprocessing, vocabulary construction, pretrained embeddings, bidirectional recurrent architecture, training loop and inference.",
+    "caution": "Uses torchtext.legacy.data and older pandas APIs; use a compatible legacy environment or explicitly port and retest."
+  },
+  {
+    "original": "demo04-SentimentAnalysis_PretrainedGloveEmbeddings.ipynb",
+    "path": "notebooks/sentiment_analysis/sentiment_pretrained_glove.ipynb",
+    "output_count": 27,
+    "code_cells": 49,
+    "modified_original_cell_indices": [
+      0,
+      1,
+      5
+    ],
+    "errors": [],
+    "inputs": "datasets/tweets/tweets.csv; GloVe vectors; original source referenced in notebook",
+    "deps": "PyTorch, legacy TorchText, spaCy English model, pandas, seaborn, matplotlib, scikit-learn",
+    "title": "Neural Sentiment Analysis with Pretrained GloVe",
+    "scope": "Original tweet corpus, preprocessing, pretrained GloVe vocabulary, embedding initialization, recurrent network training and sentiment inference.",
+    "caution": "Uses historical TorchText Field and BucketIterator APIs and spaCy model alias. Stored output reflects the historical environment."
+  },
+  {
+    "original": "NLP Aplicacoes Email Spam.ipynb",
+    "path": "notebooks/text_classification/email_spam_recurrent_network.ipynb",
+    "output_count": 14,
+    "code_cells": 34,
+    "modified_original_cell_indices": [],
+    "errors": [],
+    "inputs": "datasets/ham-spam/spam.csv (Latin-1); original SMS spam dataset",
+    "deps": "pandas, numpy, scikit-learn, PyTorch, legacy TorchText, nltk (punkt)",
+    "title": "Neural Email Spam Classification",
+    "scope": "Original ham/spam corpus, recurrent neural text classifier, data split, vocabulary, training and prediction.",
+    "caution": "Legacy TorchText API; no replacement with classical methods."
+  },
+  {
+    "original": "demo01-BinaryTextClassification_Words.ipynb",
+    "path": "notebooks/deep_learning/word_level_binary_classification.ipynb",
+    "output_count": 22,
+    "code_cells": 49,
+    "modified_original_cell_indices": [
+      0
+    ],
+    "errors": [],
+    "inputs": "datasets/ham-spam/spam.csv; source citation retained in original documentation",
+    "deps": "pandas, numpy, scikit-learn, PyTorch, legacy TorchText, nltk (punkt)",
+    "title": "Word-Level Binary Text Classification",
+    "scope": "Original SMS ham/spam example with word-tokenization, vocabulary and recurrent neural classifier, including training and test results.",
+    "caution": "Legacy tutorial-derived implementation; existing citations are retained."
+  },
+  {
+    "original": "demo02-MulticlassTextClassification_Characters.ipynb",
+    "path": "notebooks/deep_learning/character_level_multiclass_classification.ipynb",
+    "output_count": 20,
+    "code_cells": 39,
+    "modified_original_cell_indices": [],
+    "errors": [],
+    "inputs": "datasets/names/*.txt or the exact names directory specified by the original glob",
+    "deps": "PyTorch, matplotlib",
+    "title": "Character-Level Multiclass Text Classification",
+    "scope": "Original PyTorch character-level recurrent network for classifying names by language, including preprocessing, training and evaluation plots.",
+    "caution": "Preserves PyTorch tutorial attribution. Exact external names files are required."
+  },
+  {
+    "original": "demo03-GLOVE_WordEmbeddings_Analogies_ClosestWords.ipynb",
+    "path": "notebooks/deep_learning/glove_embeddings_analogies.ipynb",
+    "output_count": 13,
+    "code_cells": 20,
+    "modified_original_cell_indices": [],
+    "errors": [],
+    "inputs": "Pretrained GloVe weights requested by torchtext.vocab (see original cell)",
+    "deps": "PyTorch and compatible TorchText",
+    "title": "GloVe Embeddings: Similarity and Analogies",
+    "scope": "Original GloVe vector inspection, nearest-word comparison and analogy calculations.",
+    "caution": "Pretrained weights require authorized download; results recorded historically."
+  },
+  {
+    "original": "demo05-LanguageTranslation_Seq2Seq_GermanToEnglish.ipynb",
+    "path": "notebooks/deep_learning/seq2seq_language_translation.ipynb",
+    "output_count": 6,
+    "code_cells": 28,
+    "modified_original_cell_indices": [],
+    "errors": [],
+    "inputs": "datasets/data/deu-eng.txt or exact language pair expected by prepareData; original source cited",
+    "deps": "PyTorch, numpy, matplotlib",
+    "title": "German-to-English Seq2Seq Translation",
+    "scope": "Original encoder–decoder recurrent neural translation pipeline, vocabulary processing and training/evaluation examples.",
+    "caution": "Tutorial-derived code and citations are retained. External parallel corpus is required."
+  },
+  {
+    "original": "NLP Aplicacoes.ipynb",
+    "path": "notebooks/nlp_foundations/applied_nlp_transformers.ipynb",
+    "output_count": 30,
+    "code_cells": 34,
+    "modified_original_cell_indices": [
+      1,
+      6
+    ],
+    "errors": [],
+    "inputs": "GoogleNews-vectors-negative300.bin; wiki-news-300d-1M.vec; GloVe model and named Hugging Face checkpoints",
+    "deps": "transformers, torch, tensorflow, nltk, spaCy, gensim, pandas, numpy, matplotlib, Pillow",
+    "title": "Applied NLP: Embeddings and Transformers",
+    "scope": "Original Word2Vec/GloVe/FastText exploration plus transformer question answering, summarization, translation, text generation and classification.",
+    "caution": "Original examples and output remain; named model availability and compatibility must be verified before downloading."
+  },
+  {
+    "original": "NLP Fundamentos.ipynb",
+    "path": "notebooks/nlp_foundations/nlp_foundations.ipynb",
+    "output_count": 77,
+    "code_cells": 76,
+    "modified_original_cell_indices": [
+      82,
+      84,
+      88,
+      89
+    ],
+    "errors": [],
+    "inputs": "Portuguese Wikipedia page / text and original NLTK corpora; see source notebook",
+    "deps": "unidecode, wikipedia, wikipedia-api, nltk, spaCy Portuguese model, texthero, pandas, matplotlib, scikit-learn",
+    "title": "Natural Language Processing Foundations",
+    "scope": "Original tokenization, normalization, regular expressions, stopword removal, stemming, lemmatization, n-grams, bag of words and TF-IDF, including Portuguese-language text.",
+    "caution": "Portuguese text is retained because it is the subject of the analysis. Wikipedia and NLTK resources are external."
+  },
+  {
+    "original": "NLP Mineracao de Texto.ipynb",
+    "path": "notebooks/text_mining/text_mining.ipynb",
+    "output_count": 62,
+    "code_cells": 91,
+    "modified_original_cell_indices": [
+      65
+    ],
+    "errors": [
+      [
+        80,
+        "OSError"
+      ]
+    ],
+    "inputs": "NLTK corpora, spaCy English/Portuguese models, datasets/Medical/Corona2.json and referenced text resources",
+    "deps": "nltk, spaCy, gensim, scikit-learn, pandas, numpy, matplotlib, unidecode, texthero, Pillow; Ghostscript/Tk for legacy tree rendering",
+    "title": "Text Mining: Entities, Syntax and Topic Modeling",
+    "scope": "Original named entity recognition, entity relationships, POS tagging, chunking, semantic similarity and topic modeling.",
+    "caution": "One historical output reports missing Ghostscript. That error is intentionally preserved and documented, not silently erased."
+  },
+  {
+    "original": "NLP Mineracao ABC News.ipynb",
+    "path": "notebooks/text_mining/abc_news_topic_modeling.ipynb",
+    "output_count": 14,
+    "code_cells": 21,
+    "modified_original_cell_indices": [],
+    "errors": [],
+    "inputs": "datasets/abcnews-date-text.csv (or extract the original single-file ZIP)",
+    "deps": "pandas, numpy, scipy, matplotlib, NLTK, textblob, gensim, spaCy, unidecode, scikit-learn",
+    "title": "ABC News Headline Mining and Topic Modeling",
+    "scope": "Original corpus inspection, temporal aggregation, term frequencies, POS tagging, eight-topic LDA and t-SNE visualization.",
+    "caution": "A supplementary notebook in validation/ reruns selected stages on the actual supplied corpus. The historical original remains separately visible."
+  },
+  {
+    "original": "NLP Mineracao Medical NER.ipynb",
+    "path": "notebooks/healthcare_nlp/medical_ner.ipynb",
+    "output_count": 14,
+    "code_cells": 22,
+    "modified_original_cell_indices": [
+      0
+    ],
+    "errors": [],
+    "inputs": "datasets/Medical/Corona2.json; datasets/Medical/CORD-19-research-challenge/ (JSON documents and trusted graph.pkl); trained spaCy model directory",
+    "deps": "legacy spaCy API, nltk, texthero, pandas, numpy, networkx, matplotlib, plotly, ipywidgets, Pillow",
+    "title": "Medical Named Entity Recognition and Relationships",
+    "scope": "Original medical annotated-data processing, spaCy NER training, processing CORD-19 research texts, counting conditions/pathogens/medicines, graph filtering, Sankey visualization and interactive entity exploration.",
+    "caution": "The graph pickle must be trusted before loading; the original assets are absent. Text associations do not constitute clinical evidence, treatment advice or clinical validation."
+  },
+  {
+    "original": "KG_LLM_ecommerce_recommendations.ipynb",
+    "path": "notebooks/knowledge_graphs/kg_llm_ecommerce_recommendations.ipynb",
+    "output_count": 28,
+    "code_cells": 34,
+    "modified_original_cell_indices": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      6,
+      20,
+      21
+    ],
+    "errors": [],
+    "inputs": "Embedded illustrative graph; compatible Spark/GraphFrames JAR; authorized OpenAI credentials only for explicit LLM calls",
+    "deps": "pyspark, graphframes, plotly, igraph, openai, Java/Spark compatible with GraphFrames JAR",
+    "title": "Knowledge Graphs and LLMs for E-commerce Recommendations",
+    "scope": "Original Spark/GraphFrames graph construction, graph visualizations, extraction of triples, and multiple hosted-LLM question-answering and product-recommendation prompts with their stored responses.",
+    "caution": "No live LLM request was made during curation. Historical outputs are not new model responses. Configure compatible Java/Spark/GraphFrames and opt in to potentially billable calls."
+  },
+  {
+    "original": "Memotion Multimodal Analysis.ipynb",
+    "path": "notebooks/multimodal_learning/memotion_multimodal_analysis.ipynb",
+    "output_count": 0,
+    "code_cells": 31,
+    "modified_original_cell_indices": [],
+    "errors": [],
+    "inputs": "datasets/memotion_dataset_7k/labels_img.csv and corresponding image directory; pretrained ResNet50 weights",
+    "deps": "TensorFlow/Keras, numpy, pandas, scikit-learn, matplotlib, Pillow, tqdm",
+    "title": "Memotion Multimodal Sentiment Analysis",
+    "scope": "Original Memotion image/text workflow, ResNet50 visual branch, text encoder, multimodal fusion, training and evaluation code.",
+    "caution": "The supplied notebook has no saved cell outputs; no data or TensorFlow here, so do not claim a run. Check split alignment and model compatibility when rerunning."
+  },
+  {
+    "original": "NLP Mutimodal Keras.ipynb",
+    "path": "notebooks/multimodal_learning/multimodal_entailment_keras.ipynb",
+    "output_count": 14,
+    "code_cells": 21,
+    "modified_original_cell_indices": [],
+    "errors": [],
+    "inputs": "External Multimodal Entailment Baseline dataset and TensorFlow Hub BERT weights specified by original code",
+    "deps": "TensorFlow, tensorflow-hub, tensorflow-text, pandas, numpy, scikit-learn, matplotlib, graphviz",
+    "title": "Multimodal Entailment with Keras",
+    "scope": "Original paired-image/text processing, pretrained BERT encoder, visual encoder, projection layers, multimodal model, training/evaluation.",
+    "caution": "External author attribution and URLs in the original cells are retained. No download or model execution was performed here."
+  },
+  {
+    "original": "Shopee MultiModal Search.ipynb",
+    "path": "notebooks/multimodal_learning/shopee_multimodal_search.ipynb",
+    "output_count": 323,
+    "code_cells": 26,
+    "modified_original_cell_indices": [
+      3,
+      9,
+      17,
+      23,
+      24,
+      26
+    ],
+    "errors": [],
+    "inputs": "train.csv and train_images/ from the Shopee product-matching corpus; configure ML_NLP_SHOPEE_DIR",
+    "deps": "numpy, pandas, TensorFlow, Pillow, matplotlib, scikit-learn, sentence-transformers; compatible pretrained weights and GPU for original workflow",
+    "title": "Shopee Multimodal Product Search",
+    "scope": "Original product matching dataset exploration, SentenceTransformer and MobileNet embeddings, concatenated representations, nearest-neighbor search, and gallery/query visualizations.",
+    "caution": "Preserves original model encoders and hundreds of rendered outputs. No pretrained weights, images or fresh inference were available."
+  },
+  {
+    "original": "Social Network Ads Logistic Regression.ipynb",
+    "path": "notebooks/applied_machine_learning/social_network_ads_logistic_regression.ipynb",
+    "output_count": 12,
+    "code_cells": 21,
+    "modified_original_cell_indices": [],
+    "errors": [],
+    "inputs": "datasets/Social_Network_Ads.csv",
+    "deps": "pandas, scikit-learn",
+    "title": "Social Network Ads: Logistic Regression",
+    "scope": "Original structured advertisement dataset, train/test split, logistic regression, prediction, decision function and classification metrics.",
+    "caution": "Historical data and outputs are not a current evaluation of real advertising outcomes."
+  }
+]
